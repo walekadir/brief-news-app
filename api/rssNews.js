@@ -81,7 +81,9 @@ function extractLink(block) {
 
 function getCategoryScore(text, category) {
     return CATEGORY_RULES[category].reduce((score, keyword) => {
-        return score + (text.includes(keyword) ? 1 : 0);
+        const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const pattern = new RegExp(`(^|[^a-z0-9])${escapedKeyword}([^a-z0-9]|$)`, 'i');
+        return score + (pattern.test(text) ? 1 : 0);
     }, 0);
 }
 
