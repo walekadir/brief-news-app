@@ -190,6 +190,21 @@ header {
 .card-summary {
     color: var(--text-secondary);
     font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.card-link {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    text-align: center;
 }
 
 /* Skeletons */
